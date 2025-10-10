@@ -29,7 +29,7 @@ export default function Home() {
   setFramework(null);
   setError(null);
 
-  
+
   try {
   await new Promise((resolve) => setTimeout(resolve, 2000));
   const res = await axios.post("/api/generate", { topic, mood, topicType });
@@ -46,11 +46,19 @@ export default function Home() {
     const apiError = res.data?.error?.message ?? "No usable response from API.";
     setError(apiError);
   }
-} catch (e: any) {
-  // Network-level or unexpected error
-  const apiError = e?.response?.data?.error?.message || e?.message || "Unknown error";
-  setError(apiError);
-} finally {
+} catch (unknownErr: unknown) {
+    // Narrow the error safely
+    let apiError = "Unknown error";
+    if (axios.isAxiosError(unknownErr)) {
+      const axiosErr = unknownErr;
+      apiError = (axiosErr.response?.data?.error?.message as string) ?? axiosErr.message ?? String(axiosErr);
+    } else if (unknownErr instanceof Error) {
+      apiError = unknownErr.message;
+    } else if (typeof unknownErr === "string") {
+      apiError = unknownErr;
+    }
+    setError(apiError);
+  } finally {
   setIsGenerating(false);
 }
 

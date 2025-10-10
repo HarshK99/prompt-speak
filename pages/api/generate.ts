@@ -172,11 +172,27 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       });
 
     return res.status(200).json({ ok: true, result: parsed });
-  } catch (err: any) {
-    const remote = err?.response?.data;
-    const message =
-      remote?.error?.message || remote?.error || err.message || "Unknown API error";
-    console.error("OpenAI API error:", message);
-    return res.status(500).json({ ok: false, error: { message } });
+  } catch (unknownError: unknown) {
+  let message = "Unknown API error";
+
+  if (axios.isAxiosError(unknownError)) {
+    const axiosErr = unknownError;
+    const remote = axiosErr.response?.data as
+      | { error?: { message?: string } | string }
+      | undefined;
+
+    message =
+      (typeof remote?.error === "string"
+        ? remote.error
+        : remote?.error?.message) ??
+      axiosErr.message ??
+      message;
+  } else if (unknownError instanceof Error) {
+    message = unknownError.message;
+  }
+
+  console.error("OpenAI API error:", message);
+  return res.status(500).json({ ok: false, error: { message } });
+
   }
 }
