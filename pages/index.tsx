@@ -29,51 +29,31 @@ export default function Home() {
   setFramework(null);
   setError(null);
 
+  
   try {
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    const res = await axios.post("/api/generate", {
-      topic,
-      mood,
-      topicType,
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+  const res = await axios.post("/api/generate", { topic, mood, topicType });
+  if (res.data?.ok && res.data?.result) {
+    const r = res.data.result;
+    setFramework({
+      name: r.framework_name ?? r.name ?? "Framework",
+      structure: r.structure ?? r.steps ?? [],
+      openingLine: r.opening ?? r.openingLine ?? "",
+      closingLine: r.closing ?? r.closingLine ?? "",
     });
-
-    console.log("API response:", res);
-    console.log("API response data:", res.data);
-
-    if (res.data?.ok && res.data?.result) {
-      const r = res.data.result;
-
-      // Normalize structure into string[] for your state
-      let structureArr: string[] = [];
-      if (Array.isArray(r.structure)) {
-        structureArr = r.structure.map((item: any) => {
-          if (!item) return "";
-          if (typeof item === "string") return item;
-          // prefer step_title — instruction format
-          const title = item.step_title ?? item.title ?? "";
-          const instr = item.instruction ?? item.instruction_text ?? item.detail ?? "";
-          return title ? `${title}: ${instr}` : instr;
-        });
-      } else if (typeof r.structure === "string") {
-        // simple fallback: split by newline
-        structureArr = r.structure.split(/\r?\n/).filter(Boolean);
-      }
-
-      setFramework({
-        name: r.framework_name ?? r.name ?? "Framework",
-        structure: structureArr,
-        openingLine: r.opening ?? r.openingLine ?? "",
-        closingLine: r.closing ?? r.closingLine ?? "",
-      });
-    } else {
-      setError("No usable response from API.");
-    }
-  } catch (e: any) {
-    console.error(e);
-    setError(e?.response?.data?.error || e?.message || "Unknown error");
-  } finally {
-    setIsGenerating(false);
+  } else {
+    // API responded but with ok: false
+    const apiError = res.data?.error?.message ?? "No usable response from API.";
+    setError(apiError);
   }
+} catch (e: any) {
+  // Network-level or unexpected error
+  const apiError = e?.response?.data?.error?.message || e?.message || "Unknown error";
+  setError(apiError);
+} finally {
+  setIsGenerating(false);
+}
+
 };
 
 
