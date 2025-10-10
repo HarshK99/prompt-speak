@@ -26,7 +26,7 @@ export function FrameworkResult({ framework }: FrameworkResultProps) {
       <Card className="p-8">
         <div className="flex items-start justify-between gap-4 mb-6">
           <h2
-            className="text-2xl font-bold text-primary"
+            className="text-2xl font-bold text-blue-600"
             data-testid="text-framework-name"
           >
             {framework.name}
@@ -50,16 +50,20 @@ export function FrameworkResult({ framework }: FrameworkResultProps) {
                   className="flex gap-3 items-start"
                   data-testid={`text-step-${index}`}
                 >
-                  <span className="flex-shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground text-sm font-medium">
-                    {index + 1}
-                  </span>
+                  <span
+  className="flex-shrink-0 flex items-center justify-center w-6 h-6 rounded-full 
+             bg-blue-600 text-white text-sm font-medium"
+>
+  {index + 1}
+</span>
+
                   <span className="flex-1 pt-0.5 font-mono text-sm">{step}</span>
                 </li>
               ))}
             </ol>
           </div>
 
-          <div className="border-l-4 border-primary pl-4 space-y-2">
+          <div className="border-l-4 border-blue-600 pl-4 space-y-2">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-medium text-muted-foreground">
                 Opening Line
@@ -71,7 +75,7 @@ export function FrameworkResult({ framework }: FrameworkResultProps) {
             </p>
           </div>
 
-          <div className="border-l-4 border-primary pl-4 space-y-2">
+          <div className="border-l-4 border-blue-600 pl-4 space-y-2">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-medium text-muted-foreground">
                 Closing Line
