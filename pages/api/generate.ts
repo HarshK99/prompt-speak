@@ -103,6 +103,12 @@ async function callModel(model: string, prompt: string) {
       timeout: 15000,
     }
   );
+   if (process.env.NODE_ENV === "development") {
+    const usage = res.data?.usage;
+    console.log(
+      `Model used: ${model} | input_tokens: ${usage?.input_tokens ?? "?"} | output_tokens: ${usage?.output_tokens ?? "?"} | total: ${usage?.total_tokens ?? "?"}`
+    );
+  }
   const text =
     res.data?.output?.[0]?.content?.[0]?.text ??
     res.data?.choices?.[0]?.message?.content ??
