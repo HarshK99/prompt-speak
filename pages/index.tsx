@@ -7,7 +7,7 @@ import { MoodSelector, type Mood } from "@/components/MoodSelector";
 import { TopicInput } from "@/components/TopicInput";
 import { FrameworkResult } from "@/components/FrameworkResult";
 import { LoadingState } from "@/components/LoadingState";
-// import { Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import axios from "axios";
 
 export default function Home() {
@@ -82,7 +82,7 @@ export default function Home() {
       <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            {/* <Sparkles className="h-6 w-6 text-primary" /> */}
+            <Sparkles className="h-6 w-6 text-primary" />
             <h1 className="text-xl font-bold">Speaking Framework Generator</h1>
           </div>
         </div>
@@ -112,7 +112,7 @@ export default function Home() {
                   className="w-full md:w-64 h-14 text-base font-semibold"
                   data-testid="button-generate"
                 >
-                  {/* <Sparkles className="mr-2 h-5 w-5" /> */}
+                  <Sparkles className="mr-2 h-3 w-3" />
                   {isGenerating ? "Generating…" : "Generate Framework"}
                 </Button>
               </div>
