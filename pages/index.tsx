@@ -30,6 +30,7 @@ export default function Home() {
   setError(null);
 
   try {
+    await new Promise((resolve) => setTimeout(resolve, 2000));
     const res = await axios.post("/api/generate", {
       topic,
       mood,
